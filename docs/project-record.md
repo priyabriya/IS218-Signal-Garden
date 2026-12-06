@@ -1,48 +1,48 @@
 # Project record
 
-**Signal Garden · Plan draft · November 12, 2026**  
-Audience: a classmate playing a first, two-minute pattern puzzle between classes.
+**Signal Garden · Working plan**
 
-## Two possible first screens
+Signal Garden is a short pattern-prediction game for a classmate playing between classes. A player studies a repeating sequence, selects the symbol they think comes next, sees whether the answer is correct, and can review the saved attempt later.
 
-| Concept | First interaction | Saved record | Trade-off |
-| --- | --- | --- | --- |
-| Signal Garden | Read a strip of leaf and bud symbols, then predict the next symbol. Each symbol also has a text label. | Sequence, guess, correct answer and outcome | One turn has an independently checkable answer. Ambiguous sequences need careful testing. |
-| Scene Seed | Pick a setting and constraint, then revise a one-sentence game pitch. | Prompt, edited pitch and revision date | A useful private idea notebook, but judging whether a prompt improved the pitch requires a more subjective review. |
+## How to play
 
-Choose **Signal Garden**. Its short turn makes it possible to test rules on paper and discuss whether a clue helped someone reason. The larger idea is a garden where different plants have recognizable rhythms. The first promise is one puzzle type.
+1. Read the symbols from left to right. The examples show two full repeats of a pattern, followed by a question mark.
+2. Look for the shortest group of symbols that repeats.
+3. Choose one answer from the labeled symbol buttons. The player chooses the prediction. The game does not choose for them.
+4. Submit the prediction once. The game compares it with the next symbol in the repeating pattern.
+5. Read the result and explanation, then choose **Try another sequence** to play again.
 
-## Five stories for the working promise
+### Example 1: alternating symbols
 
-1. **Account access.** As a new player, I can register, sign in, see a useful error for invalid credentials and sign out when finished.
-2. **Make a prediction.** I can read the rule that a short pattern repeats, inspect two complete cycles and choose a labeled symbol. After submitting, I see the answer and why it follows.
-3. **Keep a result.** I can return after signing out and find my prediction saved once, even if I submitted twice. I can start another turn.
-4. **Review my history.** My private dashboard shows correct guesses, total rounds and recent puzzles. An empty dashboard offers my first puzzle.
-5. **Maintain my account.** I can edit my display name and change my password by supplying the current one. A successful password change ends my active sessions and lets me sign in again with the new password.
+**Sequence:** 🌱 Seedling → 🌼 Flower → 🌱 Seedling → 🌼 Flower → ?
 
-## Architecture sketch
+The repeating group is **Seedling, Flower**. After Flower, the group starts again, so the next symbol is **🌱 Seedling**.
 
-```text
-Browser · labeled forms, puzzle view, private dashboard
-    │ session cookie and CSRF-protected form submission
-    ▼
-Flask · authenticate session, validate choice, resolve signed-in owner
-    ├── Puzzle rules · derive next symbol and score from stored puzzle
-    └── SQLite transaction · save round once for this owner
-            ├── Users and revocable sessions
-            └── Rounds · owner, puzzle, guess, answer, outcome, time
-```
+### Example 2: a three-symbol group
 
-**Proposed stack.** Python, Flask, Jinja, Flask-Login, Flask-WTF, Werkzeug password hashing and SQLite. Use pytest for rule and request tests, plus a browser walkthrough. On each private request, resolve the user from the server-validated session and scope the query to that owner. A unique owner/turn constraint handles retries. Keep the database outside the static documentation and any disposable container.
+**Sequence:** 🍃 Leaf → 🌼 Flower → 🌿 Herb → 🍃 Leaf → 🌼 Flower → ?
 
-**Pattern comparison.** Start with a conditional selecting alternating or paired symbols. Try two interchangeable sequence functions behind the same interface (Strategy). Run the same expected sequences against both designs. Add a third sequence on paper and compare the number and clarity of edits. Keep the conditional if the functions add more navigation than they save.
+The repeating group is **Leaf, Flower, Herb**. The first two symbols of the group have appeared in the second repeat, so the next symbol is **🌿 Herb**.
 
-## Paper experiment
+### What the result means
 
-Show two short cycles, such as leaf–bud–bud / leaf–bud–bud. The next symbol is leaf. Compare a human clue (“Look for the shortest group that starts again”) with a reviewed AI draft on a second, equally long puzzle. Swap the clue order for a second reader if available. Ask each reader to predict the next symbol and explain the rule in their own words. Record wrong guesses, accidental spoilers and requests for clarification.
+- **Correct prediction:** show “Correct” and identify the next symbol, with a short explanation of how the repeating group leads to it.
+- **Incorrect prediction:** show “Not quite,” identify the expected symbol, and explain the same pattern without shaming the player.
+- In either case, save the sequence, selected prediction, expected symbol, outcome, and time in the signed-in player's history. A retry must not create a duplicate result for the same turn.
+- Offer a new sequence after showing the result. Do not mark an answer until the player submits a choice.
 
-**Stopping point.** Review up to three AI drafts. Discard any clue that states the answer or contradicts either cycle. Keep the hand-written clue if readers cannot explain the pattern after the AI hint. No trials have run. The outcome and next revision belong in the [review log](./review).
+The game will use text labels as well as symbols so that color, emoji rendering, or vision are not required to distinguish choices. The examples above explain the planned interaction. The running game and these instructions still need implementation and peer review.
 
-## Portfolio connection
+## Concept choice
 
-Career research site URL pending from the author. When available, replace this sentence with its link and add a return link there to this programming notebook. Both sites remain separate Plan deliverables. The posted RPS-001 assignment keeps its original scope.
+The alternative was Scene Seed, a private notebook for revising one-sentence game pitches. Signal Garden is the current choice because each prediction has a checkable answer and a short turn that can be tried on paper. A plain sequence worksheet remains a fallback if the garden theme makes the task less clear.
+
+## Working promise
+
+A player can create an account, sign in, complete a prediction, find the saved result in a private dashboard, update their display name or password, and sign out. The first release focuses on one complete account and prediction journey.
+
+The proposed stack is Python, Flask, Jinja, Flask-Login, Flask-WTF, Werkzeug password hashing, and SQLite. The research documentation is built with VitePress and published through GitHub Pages. See the [research notes](./research) and [review log](./review) for source evidence and planned checks.
+
+## Peer review
+
+**Status: planned.** A partner should try the instructions without hints, explain why each example has its answer, select a prediction in the running game when available, and describe the correct and incorrect feedback. Record what confused them and their retry in [issue #3](https://github.com/priyabriya/IS218-Signal-Garden/issues/3). Close the issue only after the updated instructions receive real peer review.

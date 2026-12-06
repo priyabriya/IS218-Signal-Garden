@@ -1,26 +1,22 @@
 # Checks and peer review
 
-**Working log · November 12, 2026.** This page tracks the same [Signal Garden project record](./project-record).
+This log separates completed documentation work from checks that still need to happen.
 
-| Status | Check | Evidence or next action |
-| --- | --- | --- |
-| Observed | Documentation build | VitePress 1.6.4 built the notebook using a repository subpath. Live deployment is pending. |
-| Observed | Source review | Matched the [research notes](./research) to GDC, Valve and the course pages. |
-| Planned | Puzzle rules | For leaf–bud repeated twice expect leaf. For leaf–leaf–bud repeated twice expect leaf. Reject a symbol outside the allowed set. |
-| Planned | Account and database | Use synthetic accounts A and B. Check invalid credentials, duplicate submission, persistence after restart, and denial when B requests A’s round or attempts an account edit. |
-| Planned | Browser journey | Register, inspect empty history, play twice, refresh, update name, change password, verify old sessions and password fail, sign in again and sign out. |
-| Planned | Design experiment | Compare the conditional and Strategy with the same expected outputs. Record one edit needed for an additional pattern. |
-| Planned | Creative experiment | Run the two-clue paper trial and record what readers actually inferred. |
-| Planned | Peer review | Awaiting a real partner, their feedback and a retry. |
+## Issue #3 · Game instructions and prediction examples
 
-## Partner walkthrough
+**Documentation update prepared:** added two worked sequences, a step-by-step prediction flow, and defined correct and incorrect feedback in the [project record](./project-record).
 
-1. Open an original source from the field notes. Point to the evidence behind one design choice.
-2. Explain why the first version uses pre-written clues. Which alternative did we consider?
-3. Identify one assumption or confusing instruction. Describe what you expected and what you found.
+**Status: awaiting peer review.** Ask a partner to read the instructions and explain the rule in each example. When the game exists, ask them to choose and submit a prediction and explain the feedback. Record their specific comments, any change made, and their retry in [issue #3](https://github.com/priyabriya/IS218-Signal-Garden/issues/3). Keep the issue open until the partner review is observed and documented.
 
-Open a **Plan review** issue in the repository with the partner’s actual words or an agreed paraphrase. Choose implement, investigate, defer or decline and explain why. For an accepted change, link the commit or pull request, verification and the partner’s retry. Close resolved issues. Leave unfinished items open with a named next action.
+## Issue #2 · README and repository links
 
-## Revision history
+**Documentation update prepared:** the README now identifies the public repository, links to the project documents, and states that the application and peer review remain in progress.
 
-The first draft is ready for a partner. Add the issue URL and outcome here after the session. Source checks, automated tests and real peer feedback each have their own evidence.
+**Checks to record after copying these files into the repository:**
+
+- [ ] Confirm the README document links open from GitHub.
+- [ ] Run `npm ci`.
+- [ ] Run `npm run docs:build` and record the result.
+- [ ] Update [issue #2](https://github.com/priyabriya/IS218-Signal-Garden/issues/2) with the check result and close it after acceptance criteria pass.
+
+No build or peer review is claimed by this update.

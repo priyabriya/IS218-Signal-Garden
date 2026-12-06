@@ -1,30 +1,34 @@
-# Game Fieldnotes
+# Signal Garden
 
-A working VitePress research notebook about AI-assisted clue writing for **Signal Garden**, a proposed small prediction game.
+A working research and planning notebook for Signal Garden, a small pattern prediction game exploring whether clear examples and carefully reviewed clues help a first-time player explain a repeating sequence.
+
+**Repository:** [priyabriya/IS218-Signal-Garden](https://github.com/priyabriya/IS218-Signal-Garden)  
+**Status:** Planning and documentation in progress. The game application is not implemented yet.
 
 <!-- pages-link:start -->
 [Open Game Fieldnotes](https://priyabriya.github.io/IS218-Signal-Garden/)
 <!-- pages-link:end -->
 
-[Project record](docs/project-record.md) · [Research](docs/research.md) · [Checks and partner review](docs/review.md)
+## Project documents
 
-## Publish on GitHub Pages
+- [Project record and player instructions](docs/project-record.md)
+- [Research notes](docs/research.md)
+- [Checks and peer review log](docs/review.md)
+- [Project issues](https://github.com/priyabriya/IS218-Signal-Garden/issues)
 
-1. Extract the download. Create a public GitHub repository with `main` as its default branch. Commit the extracted **contents**, including the hidden `.github` folder, at the repository root.
-2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
-3. Open **Actions → Publish notebook → Run workflow** on `main`. Later pushes to `main` deploy edits automatically.
-4. Open the deployment URL shown by the workflow. Its final job puts that exact URL above. If branch protection prevents the README edit, paste the deployment URL here manually.
+## Publishing
 
-## Edit the draft
+This repository uses VitePress and GitHub Actions for the research site. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow builds the docs and publishes them when changes are pushed to `main`.
 
-Use Node.js 22 or 24. Run `npm ci`, then `npm run docs:dev` for live editing. Run `npm run docs:build` to check the production build. Replace the career-site note in the project record once its URL exists, and link back from the career site.
+The public research site is expected at [https://priyabriya.github.io/IS218-Signal-Garden/](https://priyabriya.github.io/IS218-Signal-Garden/). Check the latest successful deployment in [GitHub Actions](https://github.com/priyabriya/IS218-Signal-Garden/actions) if the page does not load.
 
-## Plan submission
+## Local documentation checks
 
-Use the same project record for later reviews. Replace the pending fields with actual links.
+With Node.js 22 or 24 installed:
 
-**Current work** · [Project record](docs/project-record.md) · [Check log](docs/review.md) · Repository URL pending upload · Peer issue/change links pending review.
+```sh
+npm ci
+npm run docs:build
+```
 
-**Changed** — Drafted the concept comparison, five stories and paper experiment.  
-**Checked** — Matched source claims to the originals. Application checks and peer review are planned.  
-**Next** — Publish both site links and ask a partner to try the walkthrough.
+The game implementation, player testing, and peer review are still planned. Update this status as work is completed and record observed results in the review log.
