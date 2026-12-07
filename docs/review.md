@@ -31,3 +31,11 @@ This log separates completed local checks from work that still needs to happen.
 **Observed checks:** README document links point to the committed docs. `npm ci` and `npm run docs:build` passed after these files were applied. The updates are pushed to the repository. The issue can be closed once the repository owner confirms the Pages link is live.
 
 Issue #3 remains open until a real partner tries the instructions and records a retry.
+
+## Visual pass with design-taste
+
+**Applied:** restyled the home screen around the game's own pattern interface, clarified the game name and genre in the hero, and tightened the layout for small screens. The purple, cyan, pink, and pixel-grid direction stays because it comes from the project's supplied visual brief. The home screen uses a live HTML game-screen sample because original key art is not in the repository yet.
+
+**Observed check:** `git diff --check` passed. The design-taste gate was attempted against the local Flask page but returned **GATE: ERROR**: its page parser found no page markup and bundled Chrome exited before the consistency and layout checks. The local URL also did not respond to a follow-up request. The skill says not to rerun after this setup error. Copy lint, responsive screenshots, and performance checks therefore remain unverified; no automated application tests were run in this pass.
+
+**Still planned:** restart the Flask app and review the hero and gameplay at desktop and phone widths; add original game-world art when it is ready; get a human partner to try the revised tutorial and leave feedback in issue #3. No peer review is claimed here.

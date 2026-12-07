@@ -5,3 +5,4 @@ instance/
 .venv/
 __pycache__/
 .pytest_cache/
+.taste-skill/

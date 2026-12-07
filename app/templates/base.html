@@ -7,8 +7,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='arcade.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='motion.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="topbar"><a class="brand" href="{{ url_for('game.index') }}">Signal Garden</a>
     <nav aria-label="Main navigation">
       {% if current_user %}<a href="{{ url_for('game.levels') }}">Levels</a><a href="{{ url_for('game.dashboard') }}">My history</a><a href="{{ url_for('auth.account') }}">Account</a><form method="post" action="{{ url_for('auth.logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Sign out</button></form>
