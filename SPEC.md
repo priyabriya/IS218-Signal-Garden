@@ -1,6 +1,6 @@
 # Signal Garden — project specification
 
-Working plan · November 19, 2026 · Owner: Priya · Peer reviewer: to be named
+Working plan · November 19, 2026 · Owner: Priya · Peer reviewer: Riya Menon
 
 This extends the [existing project record](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/project-record.md), [research notes](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/research.md) and [review log](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/review.md). Put this file at the repository root. Planning basis is the November 12 draft supplied in this project chat. Current repository changes could not be read during this revision, so reconcile differences before implementation. All application behavior, tests and commands below are **planned**. Earlier documentation build results do not establish application correctness.
 
