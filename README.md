@@ -33,7 +33,7 @@ python -m venv .venv
 # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-flask --app app run
+flask --app app run --host 127.0.0.1 --port 5001
 ```
 
 Open `http://127.0.0.1:5000`, create a synthetic account, finish the quick tutorial, and clear levels 1–3. Tutorial completion, unlocked levels, and results are saved in the ignored `instance/` SQLite database and persist between runs. Set `SIGNAL_GARDEN_SECRET` to a private random value before hosting. GitHub Pages hosts the research docs only. The Flask game needs a separate server and persistent database before public use.
