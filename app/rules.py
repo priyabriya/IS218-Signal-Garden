@@ -25,25 +25,40 @@ LEVELS = {
         "name": "level-1",
         "title": "First Light",
         "difficulty": "Warm-up",
+        "summary": "A short two-beat loop to learn the garden's rhythm.",
         "symbols": ("seedling", "flower", "seedling", "flower"),
         "answer": "seedling",
-        "clue": "A two-symbol rhythm repeats. After Flower, the sequence starts again.",
+        "hints": (
+            "Compare the first symbol with the third, then the second with the fourth.",
+            "The pair Seedling, Flower repeats. After Flower, the loop returns to Seedling.",
+        ),
+        "explanation": "The two-beat loop is Seedling, Flower. The sequence ends on Flower, so the loop starts again with Seedling.",
     },
     2: {
         "name": "level-2",
         "title": "Three Beat Bloom",
         "difficulty": "Growing",
+        "summary": "Spot a three-symbol cycle after the warm-up.",
         "symbols": ("leaf", "flower", "herb", "leaf", "flower"),
         "answer": "herb",
-        "clue": "Watch for a group of three. The second pass has started with Leaf, Flower.",
+        "hints": (
+            "Try grouping the symbols in threes instead of comparing neighboring pairs.",
+            "The loop is Leaf, Flower, Herb. The second loop has Leaf and Flower, so Herb comes next.",
+        ),
+        "explanation": "The three-beat loop is Leaf, Flower, Herb. The second pass has shown Leaf, Flower, so Herb completes it.",
     },
     3: {
         "name": "level-3",
         "title": "Double Echo",
         "difficulty": "Night Garden",
+        "summary": "Read a three-beat loop that repeats one symbol.",
         "symbols": ("seedling", "seedling", "flower", "seedling", "seedling", "flower"),
         "answer": "seedling",
-        "clue": "The repeating group has three beats. Notice which symbol appears twice before Flower.",
+        "hints": (
+            "Split the line into two groups of three and compare the groups.",
+            "Each loop is Seedling, Seedling, Flower. The next loop begins with Seedling.",
+        ),
+        "explanation": "The three-beat loop is Seedling, Seedling, Flower. The full loop has repeated twice, so the next symbol begins it again with Seedling.",
     },
 }
 

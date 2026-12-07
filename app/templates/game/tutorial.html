@@ -1,1 +1,72 @@
-{% extends "base.html" %}{% block title %}Quick tutorial · Signal Garden{% endblock %}{% block content %}<section class="panel tutorial"><p class="eyebrow">Quick tutorial · 3 steps</p><h1>Learn the garden's rhythm</h1><div class="tutorial-step"><span class="step-number">01</span><div><h2>Read left to right</h2><p>Each labeled symbol is one beat. Look for the smallest group that repeats.</p></div></div><div class="tutorial-step"><span class="step-number">02</span><div><h2>Find where it loops</h2><div class="sequence"><span>{{ labels.seedling }}</span><span>{{ labels.flower }}</span><span>{{ labels.seedling }}</span><span>{{ labels.flower }}</span><span>?</span></div><p>The two-beat group is Seedling, Flower. After Flower, it starts again with Seedling.</p></div></div><div class="tutorial-step"><span class="step-number">03</span><div><h2>Pick and check</h2><p>Choose a labeled answer and submit it. You’ll see the answer and an explanation. Your progress and result save to your account.</p></div></div><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button">{{ 'Continue to the levels' if progress.tutorial_complete else 'Finish tutorial · unlock level 1' }}</button></form></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Quick tutorial · Signal Garden{% endblock %}
+{% block content %}
+<section class="panel tutorial">
+  <p class="eyebrow">Quick tutorial · learn by playing</p>
+  <h1>Learn the garden's rhythm</h1>
+
+  <div class="tutorial-step">
+    <span class="step-number">01</span>
+    <div>
+      <h2>Read left to right</h2>
+      <p>Each labeled symbol is one beat. Compare positions and look for a group that repeats.</p>
+    </div>
+  </div>
+
+  <div class="tutorial-step">
+    <span class="step-number">02</span>
+    <div>
+      <h2>See a worked example</h2>
+      <div class="sequence" aria-label="Worked example: seedling, flower, seedling, flower, unknown">
+        <span>{{ labels.seedling }}</span><span>{{ labels.flower }}</span>
+        <span>{{ labels.seedling }}</span><span>{{ labels.flower }}</span><span aria-label="unknown">?</span>
+      </div>
+      <p>The pair Seedling, Flower repeats. Since the line ends on Flower, the next beat starts the pair again: Seedling.</p>
+    </div>
+  </div>
+
+  <div class="tutorial-step">
+    <span class="step-number">03</span>
+    <div>
+      <h2>Try one yourself</h2>
+      <p>Find the repeating group in this three-beat rhythm, then predict the missing symbol.</p>
+      <div class="sequence" aria-label="Practice sequence: leaf, flower, herb, leaf, flower, unknown">
+        <span>{{ labels.leaf }}</span><span>{{ labels.flower }}</span><span>{{ labels.herb }}</span>
+        <span>{{ labels.leaf }}</span><span>{{ labels.flower }}</span><span aria-label="unknown">?</span>
+      </div>
+      <form method="post" class="tutorial-practice">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <fieldset>
+          <legend>What comes next?</legend>
+          <div class="choices">
+            {% for key, label in labels.items() %}
+            <label class="choice">
+              <input type="radio" name="guess" value="{{ key }}" required {% if practice and practice.guess == key %}checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <button class="button" name="action" value="check">Check the example</button>
+      </form>
+
+      {% if practice %}
+      <div class="tutorial-feedback notice {{ 'success' if practice.is_correct else 'error' }}" role="status" aria-live="polite">
+        {% if practice.is_correct %}
+        <strong>Nice read.</strong>
+        {% else %}
+        <strong>Not quite—here's the pattern.</strong>
+        {% endif %}
+        <p>The loop is Leaf, Flower, Herb. The second pass has Leaf and Flower, so {{ labels[practice.answer] }} comes next.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <p class="save-note">Your tutorial completion and level progress save to your account.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="button" name="action" value="continue">{{ 'Return to the levels' if progress.tutorial_complete else 'Finish tutorial · unlock level 1' }}</button>
+  </form>
+</section>
+{% endblock %}

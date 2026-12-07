@@ -41,6 +41,40 @@ footer a:hover {
   transform: translateY(1px) scale(0.99);
 }
 
+.hint,
+.explanation,
+.tutorial-feedback {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid #694da5;
+  background: #140e2f;
+}
+
+.hint summary {
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.hint[open] summary {
+  margin-bottom: 8px;
+}
+
+.hint p,
+.explanation p,
+.tutorial-feedback p {
+  margin-bottom: 0;
+}
+
+.tutorial-feedback.success,
+.explanation {
+  border-color: var(--lime);
+}
+
+.tutorial-feedback.error {
+  border-color: var(--pink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

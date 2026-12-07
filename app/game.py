@@ -26,10 +26,22 @@ def tutorial():
         return redirect(url_for("auth.login"))
     progress = ensure_progress(g.user["id"])
     if request.method == "POST":
-        get_db().execute("UPDATE user_progress SET tutorial_complete = 1, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (g.user["id"],))
-        flash("Tutorial complete. Level 1 is ready.", "success")
-        return redirect(url_for("game.levels"))
-    return render_template("game/tutorial.html", progress=progress, labels=SYMBOLS)
+        if request.form.get("action") == "continue":
+            get_db().execute("UPDATE user_progress SET tutorial_complete = 1, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (g.user["id"],))
+            flash("Tutorial complete. Level 1 is ready.", "success")
+            return redirect(url_for("game.levels"))
+
+        guess = request.form.get("guess", "")
+        if guess not in SYMBOLS:
+            flash("Choose a symbol to check the practice sequence.", "error")
+        else:
+            practice = {
+                "guess": guess,
+                "is_correct": guess == "herb",
+                "answer": "herb",
+            }
+            return render_template("game/tutorial.html", progress=progress, labels=SYMBOLS, practice=practice)
+    return render_template("game/tutorial.html", progress=progress, labels=SYMBOLS, practice=None)
 
 
 @bp.get("/levels")

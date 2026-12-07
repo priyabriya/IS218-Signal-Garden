@@ -1,1 +1,31 @@
-{% extends "base.html" %}{% block title %}Choose a level · Signal Garden{% endblock %}{% block content %}<section><p class="eyebrow">Your arcade map</p><h1>Choose a signal</h1><p class="muted">Progress saves automatically when you solve a level.</p><div class="progress-track" role="img" aria-label="{{ progress.highest_level }} of 3 levels complete"><span style="width:{{ (progress.highest_level / 3 * 100)|int }}%"></span></div><p class="progress-caption">{{ progress.highest_level }} / 3 levels cleared · Tutorial {{ 'complete' if progress.tutorial_complete else 'not complete' }}</p></section><section class="level-grid">{% for number, item in levels.items() %}{% set done = item.name in completed %}{% set locked = not progress.tutorial_complete or number > progress.highest_level + 1 %}<article class="level-card {{ 'complete' if done else '' }} {{ 'locked' if locked else '' }}"><p class="eyebrow">Level {{ '%02d'|format(number) }} · {{ item.difficulty }}</p><h2>{{ item.title }}</h2><p>{{ item.clue }}</p>{% if done %}<span class="status-tag">Signal restored</span>{% endif %}{% if locked %}<span class="status-tag">Locked · clear the earlier level</span>{% else %}<a class="button" href="{{ url_for('game.play_level', level=number) }}">{{ 'Replay level' if done else 'Play level' }}</a>{% endif %}</article>{% endfor %}</section><p><a href="{{ url_for('game.tutorial') }}">Review the quick tutorial</a></p>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Choose a level · Signal Garden{% endblock %}
+{% block content %}
+<section>
+  <p class="eyebrow">Your arcade map</p>
+  <h1>Choose a signal</h1>
+  <p class="muted">Progress saves automatically when you solve a level.</p>
+  <div class="progress-track" role="img" aria-label="{{ progress.highest_level }} of 3 levels complete">
+    <span style="width:{{ (progress.highest_level / 3 * 100)|int }}%"></span>
+  </div>
+  <p class="progress-caption">{{ progress.highest_level }} / 3 levels cleared · Tutorial {{ 'complete' if progress.tutorial_complete else 'not complete' }}</p>
+</section>
+<section class="level-grid">
+  {% for number, item in levels.items() %}
+  {% set done = item.name in completed %}
+  {% set locked = not progress.tutorial_complete or number > progress.highest_level + 1 %}
+  <article class="level-card {{ 'complete' if done else '' }} {{ 'locked' if locked else '' }}">
+    <p class="eyebrow">Level {{ '%02d'|format(number) }} · {{ item.difficulty }}</p>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.summary }}</p>
+    {% if done %}<span class="status-tag">Signal restored</span>{% endif %}
+    {% if locked %}
+    <span class="status-tag">Locked · clear the earlier level</span>
+    {% else %}
+    <a class="button" href="{{ url_for('game.play_level', level=number) }}">{{ 'Replay level' if done else 'Play level' }}</a>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+<p><a href="{{ url_for('game.tutorial') }}">Review the quick tutorial</a></p>
+{% endblock %}

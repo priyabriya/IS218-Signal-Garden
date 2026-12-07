@@ -1,1 +1,31 @@
-{% extends "base.html" %}{% block title %}Level {{ level }} result · Signal Garden{% endblock %}{% block content %}<section class="panel result-panel"><p class="eyebrow">Level {{ '%02d'|format(level) }} · signal decoded</p>{% if result.is_correct %}<h1 class="correct">Pattern restored!</h1><p>Your prediction, {{ labels[result.guess] }}, is correct. The next symbol is {{ labels[result.expected_symbol] }}.</p>{% else %}<h1 class="incorrect">The rhythm slipped</h1><p>You chose {{ labels[result.guess] }}. The next symbol is {{ labels[result.expected_symbol] }}. Study the loop and take another run.</p>{% endif %}<div class="sequence">{% for symbol in puzzle.symbols %}<span>{{ labels[symbol] }}</span>{% endfor %}<span>{{ labels[result.expected_symbol] }}</span></div><p>{{ puzzle.clue }}</p><p class="save-note">Progress saved to your account.</p>{% if result.is_correct and level < 3 %}<a class="button" href="{{ url_for('game.play_level', level=level + 1) }}">Continue to level {{ level + 1 }}</a>{% elif result.is_correct %}<a class="button" href="{{ url_for('game.levels') }}">View cleared levels</a>{% else %}<a class="button" href="{{ url_for('game.play_level', level=level) }}">Try this level again</a>{% endif %}<a class="text-link" href="{{ url_for('game.dashboard') }}">My saved progress</a></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Level {{ level }} result · Signal Garden{% endblock %}
+{% block content %}
+<section class="panel result-panel">
+  <p class="eyebrow">Level {{ '%02d'|format(level) }} · signal decoded</p>
+  {% if result.is_correct %}
+  <h1 class="correct">Pattern restored!</h1>
+  <p>Your prediction, {{ labels[result.guess] }}, is correct.</p>
+  {% else %}
+  <h1 class="incorrect">The rhythm slipped</h1>
+  <p>You chose {{ labels[result.guess] }}. The next symbol is {{ labels[result.expected_symbol] }}.</p>
+  {% endif %}
+  <div class="sequence" aria-label="Completed pattern">
+    {% for symbol in puzzle.symbols %}<span>{{ labels[symbol] }}</span>{% endfor %}
+    <span>{{ labels[result.expected_symbol] }}</span>
+  </div>
+  <section class="explanation" aria-labelledby="pattern-explanation">
+    <h2 id="pattern-explanation">Why this is the answer</h2>
+    <p>{{ puzzle.explanation }}</p>
+  </section>
+  <p class="save-note">Result and level progress saved to your account.</p>
+  {% if result.is_correct and level < 3 %}
+  <a class="button" href="{{ url_for('game.play_level', level=level + 1) }}">Continue to level {{ level + 1 }}</a>
+  {% elif result.is_correct %}
+  <a class="button" href="{{ url_for('game.levels') }}">View cleared levels</a>
+  {% else %}
+  <a class="button" href="{{ url_for('game.play_level', level=level) }}">Try this level again</a>
+  {% endif %}
+  <a class="text-link" href="{{ url_for('game.dashboard') }}">My saved progress</a>
+</section>
+{% endblock %}
