@@ -80,7 +80,16 @@ body::after {
 }
 
 .VPButton.alt {
-  color: #35efff;
+  --vp-button-alt-border: var(--vp-button-brand-border);
+  --vp-button-alt-text: var(--vp-button-brand-text);
+  --vp-button-alt-bg: var(--vp-button-brand-bg);
+  --vp-button-alt-hover-border: var(--vp-button-brand-hover-border);
+  --vp-button-alt-hover-text: var(--vp-button-brand-hover-text);
+  --vp-button-alt-hover-bg: var(--vp-button-brand-hover-bg);
+  --vp-button-alt-active-border: var(--vp-button-brand-active-border);
+  --vp-button-alt-active-text: var(--vp-button-brand-active-text);
+  --vp-button-alt-active-bg: var(--vp-button-brand-active-bg);
+  color: #ffffff;
   background: #171033;
   border: 2px solid #35efff;
   border-radius: 0;
