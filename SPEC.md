@@ -1,8 +1,10 @@
 # Signal Garden — project specification
 
-Working plan · November 19, 2026 · Owner: Priya · Peer reviewer: Riya Menon
+Working specification · updated December 6, 2026 · Owner: Priya · Peer reviewer: Riya Menon
 
-This extends the [existing project record](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/project-record.md), [research notes](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/research.md) and [review log](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/review.md). Put this file at the repository root. Planning basis is the November 12 draft supplied in this project chat. Current repository changes could not be read during this revision, so reconcile differences before implementation. All application behavior, tests and commands below are **planned**. Earlier documentation build results do not establish application correctness.
+**Progress:** the local account and prediction slice is implemented. Five pytest checks pass for wrong-password login, cross-account turn access, expired sessions, repeated result submission, and password-change session revocation. The documentation build also passes. The AI clue experiment, human partner review, public Flask hosting, production WSGI/HTTPS setup, and hosted backup verification remain planned. See the [review log](docs/review.md) for observed checks.
+
+This extends the [existing project record](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/project-record.md), [research notes](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/research.md) and [review log](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/review.md). The sections below remain the design reference. Reconcile implementation details with this plan as the project develops.
 
 ## Problem, audience and scope
 
@@ -64,7 +66,7 @@ Store UTC timestamps. Enable foreign keys on every connection. Use versioned sch
 | Choice | Reason and trade-off |
 | --- | --- |
 | Python 3.12+, Flask, Jinja | Fits the course example and small server-rendered form flow. Django supplies more account machinery but increases framework scope. A React/API split adds a second application boundary without an identified interaction need. |
-| Flask-Login, Flask-WTF, Werkzeug hashing | Reuse session integration, CSRF protection and password-hash utilities. Application code still owns registration, authorization and revocation. Check compatibility and pin dependencies during the first slice. |
+| Flask-WTF, Werkzeug hashing and opaque database-backed sessions | CSRF protection and password hashing use maintained libraries. A random session token is stored only as a hash with an expiry and revocation time, so signout, password changes and expiry are enforced server-side. Registration, authorization and session loading stay in the small application. |
 | SQLite with Python's sqlite3 | Simple local persistence and transactional writes. PostgreSQL is the next candidate if multi-instance deployment or concurrent write volume requires it. |
 | VitePress on GitHub Pages | Publishes research using the existing workflow. The Flask app needs its own running server. Start with a local demonstration; public app hosting remains undecided. |
 | No external runtime service | The first application has no model API cost or dependency. AI drafting is a design activity, with retained prompts and reviewed outputs. |
@@ -101,7 +103,7 @@ The one pattern experiment compares a conditional selecting sequence types with 
 
 Use pytest, Flask's test client, temporary file-backed SQLite databases and pytest-playwright. Fixtures seed synthetic data with known answers and deterministic ordering. Keep CSRF enabled in integration tests and submit actual tokens. Isolate databases per test. A file-backed database allows restart and locking behavior to be tested. Browser tests cover wiring and navigation while unit/integration tests carry the larger input matrix.
 
-The following commands become executable after the first slice creates and pins development dependencies and the proposed paths. They have **not run** against an application.
+The application slice and unit/integration checks are implemented. The local commands below are available after installing development requirements. The five listed security and retry checks passed on Python 3.11.5. Browser automation and CI checks remain future work.
 
 ```sh
 python -m pip install -r requirements-dev.txt

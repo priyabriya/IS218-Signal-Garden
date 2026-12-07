@@ -1,22 +1,25 @@
 # Checks and peer review
 
-This log separates completed documentation work from checks that still need to happen.
+This log separates completed local checks from work that still needs to happen.
+
+## First account and prediction slice
+
+**Observed:** implemented registration, sign-in/out, revocable eight-hour server sessions, a repeating-symbol prediction, save-once result records, owner-filtered history, display-name updates, and password changes that revoke all sessions. Local SQLite persists records in `instance/`. No external AI service is called. AI clue comparison remains a design experiment.
+
+**Observed checks:** `python -m pytest -q` covers incorrect password, cross-account turn access, expired session, repeated result submission, and password-change session revocation. Five tests passed. `npm ci` and `npm run docs:build` also passed for the research site.
+
+**Still planned:** human partner review and retry, live player clue experiment, deployment of the Flask application, a real WSGI/HTTPS configuration, and persistence/backup verification on the eventual host. The GitHub Pages deployment publishes documentation only.
 
 ## Issue #3 · Game instructions and prediction examples
 
 **Documentation update prepared:** added two worked sequences, a step-by-step prediction flow, and defined correct and incorrect feedback in the [project record](./project-record).
 
-**Status: awaiting peer review.** Ask a partner to read the instructions and explain the rule in each example. When the game exists, ask them to choose and submit a prediction and explain the feedback. Record their specific comments, any change made, and their retry in [issue #3](https://github.com/priyabriya/IS218-Signal-Garden/issues/3). Keep the issue open until the partner review is observed and documented.
+**Status: awaiting peer review.** Ask a partner to read the instructions and explain the rule in each example. Have them play and explain the feedback. Record their specific comments, any change made, and their retry in [issue #3](https://github.com/priyabriya/IS218-Signal-Garden/issues/3). Keep the issue open until the partner review is observed and documented.
 
 ## Issue #2 · README and repository links
 
 **Documentation update prepared:** the README now identifies the public repository, links to the project documents, and states that the application and peer review remain in progress.
 
-**Checks to record after copying these files into the repository:**
+**Observed checks:** README document links point to the committed docs. `npm ci` and `npm run docs:build` passed after these files were applied. The updates are pushed to the repository. The issue can be closed once the repository owner confirms the Pages link is live.
 
-- [ ] Confirm the README document links open from GitHub.
-- [ ] Run `npm ci`.
-- [ ] Run `npm run docs:build` and record the result.
-- [ ] Update [issue #2](https://github.com/priyabriya/IS218-Signal-Garden/issues/2) with the check result and close it after acceptance criteria pass.
-
-No build or peer review is claimed by this update.
+Issue #3 remains open until a real partner tries the instructions and records a retry.

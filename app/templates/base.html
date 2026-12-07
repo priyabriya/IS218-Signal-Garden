@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Signal Garden{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{{ url_for('game.index') }}">Signal Garden</a>
+    <nav aria-label="Main navigation">
+      {% if current_user %}<a href="{{ url_for('game.new_turn') }}">Play</a><a href="{{ url_for('game.dashboard') }}">My history</a><a href="{{ url_for('auth.account') }}">Account</a><form method="post" action="{{ url_for('auth.logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Sign out</button></form>
+      {% else %}<a href="{{ url_for('auth.login') }}">Sign in</a><a href="{{ url_for('auth.register') }}">Create account</a>{% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Find the rhythm. Make a prediction. <a href="https://github.com/priyabriya/IS218-Signal-Garden">Project notebook</a></footer>
+</body>
+</html>

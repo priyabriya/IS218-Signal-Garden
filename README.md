@@ -5,7 +5,7 @@ GitHub Pages Link: https://priyabriya.github.io/IS218-Signal-Garden
 A working research and planning notebook for Signal Garden, a small pattern prediction game exploring whether clear examples and carefully reviewed clues help a first-time player explain a repeating sequence.
 
 **Repository:** [priyabriya/IS218-Signal-Garden](https://github.com/priyabriya/IS218-Signal-Garden)  
-**Status:** Planning and documentation in progress. The game application is not implemented yet.
+**Status:** First local game slice implemented. Account access, saved predictions, private history, and account updates are available for local testing. Public app hosting and peer review remain planned.
 
 <!-- pages-link:start -->
 [Open Game Fieldnotes](https://priyabriya.github.io/IS218-Signal-Garden/)
@@ -22,7 +22,23 @@ A working research and planning notebook for Signal Garden, a small pattern pred
 
 This repository uses VitePress and GitHub Actions for the research site. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow builds the docs and publishes them when changes are pushed to `main`.
 
-The public research site is expected at [https://priyabriya.github.io/IS218-Signal-Garden/](https://priyabriya.github.io/IS218-Signal-Garden/). Check the latest successful deployment in [GitHub Actions](https://github.com/priyabriya/IS218-Signal-Garden/actions) if the page does not load.
+The public research site is [Game Fieldnotes](https://priyabriya.github.io/IS218-Signal-Garden/). Check the latest deployment in [GitHub Actions](https://github.com/priyabriya/IS218-Signal-Garden/actions) if the page does not load.
+
+## Run the game locally
+
+Use Python 3.11 or newer. From a terminal in this repository:
+
+```sh
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+flask --app app run
+```
+
+Open `http://127.0.0.1:5000`, create a synthetic account, and play. The local database is created in the ignored `instance/` folder and persists between runs. Set `SIGNAL_GARDEN_SECRET` to a private random value before hosting. GitHub Pages hosts the research docs only. The Flask game needs a separate server and persistent database before public use.
+
+Run the automated checks with `python -m pytest -q`.
 
 ## Local documentation checks
 
@@ -33,4 +49,4 @@ npm ci
 npm run docs:build
 ```
 
-The game implementation, player testing, and peer review are still planned. Update this status as work is completed and record observed results in the review log.
+The AI clue comparison, player testing, peer review, and public application deployment are still planned. Record observed results in the review log.

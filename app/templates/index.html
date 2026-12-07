@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Signal Garden · Find the pattern{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">A tiny pattern puzzle</p><h1>Every garden has a rhythm.</h1><p>Study a repeating line of symbols, choose what comes next, and see how the pattern unfolds.</p>
+{% if current_user %}<a class="button" href="{{ url_for('game.new_turn') }}">Start a puzzle</a>{% else %}<a class="button" href="{{ url_for('auth.register') }}">Create an account to play</a>{% endif %}</section>
+<section class="how"><h2>How a turn works</h2><ol><li>Read the sequence from left to right.</li><li>Choose the next symbol from the labeled buttons.</li><li>See the answer and explanation, then find your saved result in your private history.</li></ol></section>
+{% endblock %}
