@@ -1,0 +1,51 @@
+.button,
+.nav-button,
+.topbar nav a,
+.text-link,
+footer a,
+.choice,
+.level-card:not(.locked) {
+  transition:
+    transform 250ms ease-out,
+    opacity 250ms ease-out;
+}
+
+.topbar nav a,
+.text-link,
+footer a {
+  display: inline-block;
+}
+
+.button:hover,
+.nav-button:hover,
+.topbar nav a:hover,
+.text-link:hover,
+footer a:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.choice:hover,
+.level-card:not(.locked):hover {
+  opacity: 0.96;
+  transform: translateY(-2px);
+}
+
+.choice:has(input:checked) {
+  transform: translateY(-1px);
+}
+
+.button:active,
+.nav-button:active {
+  opacity: 0.9;
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
