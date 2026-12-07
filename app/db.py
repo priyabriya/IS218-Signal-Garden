@@ -37,6 +37,12 @@ CREATE TABLE IF NOT EXISTS results (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS results_user_created ON results(user_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS user_progress (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  tutorial_complete INTEGER NOT NULL DEFAULT 0 CHECK(tutorial_complete IN (0, 1)),
+  highest_level INTEGER NOT NULL DEFAULT 0 CHECK(highest_level BETWEEN 0 AND 3),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 

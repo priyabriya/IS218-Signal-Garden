@@ -2,7 +2,7 @@
 
 Working specification · updated December 6, 2026 · Owner: Priya · Peer reviewer: Riya Menon
 
-**Progress:** the local account and prediction slice is implemented. Five pytest checks pass for wrong-password login, cross-account turn access, expired sessions, repeated result submission, and password-change session revocation. The documentation build also passes. The AI clue experiment, human partner review, public Flask hosting, production WSGI/HTTPS setup, and hosted backup verification remain planned. See the [review log](docs/review.md) for observed checks.
+**Progress:** the local account and prediction slice now includes a quick tutorial and three sequential levels with per-account saved progress. Six pytest checks pass for wrong-password login, cross-account turn access, expired sessions, repeated result submission, password-change session revocation, and level progression persistence. The documentation build also passes. The AI clue experiment, human partner review, public Flask hosting, production WSGI/HTTPS setup, and hosted backup verification remain planned. See the [review log](docs/review.md) for observed checks.
 
 This extends the [existing project record](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/project-record.md), [research notes](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/research.md) and [review log](https://github.com/priyabriya/IS218-Signal-Garden/blob/main/docs/review.md). The sections below remain the design reference. Reconcile implementation details with this plan as the project develops.
 

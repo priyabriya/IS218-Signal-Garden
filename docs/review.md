@@ -10,6 +10,14 @@ This log separates completed local checks from work that still needs to happen.
 
 **Still planned:** human partner review and retry, live player clue experiment, deployment of the Flask application, a real WSGI/HTTPS configuration, and persistence/backup verification on the eventual host. The GitHub Pages deployment publishes documentation only.
 
+## Tutorial, levels, and saved progress
+
+**Observed:** added a three-step tutorial and three ordered puzzle levels. The level map shows locked, available, and cleared states. Tutorial completion and highest cleared level are stored per account. Results continue to use the account-owned SQLite history. The first level reuses the alternating-symbol slice, followed by a three-symbol loop and a repeated three-beat group.
+
+**Observed checks:** six pytest tests pass, including tutorial unlock, sequential level access, and progress surviving signout/signin. `npm run docs:build` passes. The neon pixel/CRT styling is implemented in CSS and is inspired by the provided visual references. A browser accessibility and responsive-layout review remains planned.
+
+**Still planned:** playtest the tutorial and difficulty curve with a real partner, then adjust from observed feedback.
+
 ## Issue #3 · Game instructions and prediction examples
 
 **Documentation update prepared:** added two worked sequences, a step-by-step prediction flow, and defined correct and incorrect feedback in the [project record](./project-record).

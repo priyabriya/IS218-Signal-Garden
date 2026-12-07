@@ -53,6 +53,24 @@ def test_password_change_revokes_sessions(client, signup):
     assert b"Username or password is incorrect" in bad.data
 
 
+def test_tutorial_unlocks_levels_and_progress_survives_signout(client, signup):
+    signup(client, "levelplayer")
+    blocked = client.get("/levels/2", follow_redirects=True)
+    assert b"Choose a signal" in blocked.data
+    client.post("/tutorial", data={"csrf_token": _csrf(client)})
+    level_one = client.get("/levels/1")
+    assert b"First Light" in level_one.data
+    turn_id = re.search(r"/levels/1/([^\"]+)", level_one.text).group(1)
+    client.post(f"/levels/1/{turn_id}", data={"csrf_token": _csrf(client), "guess": "seedling"})
+    levels = client.get("/levels")
+    assert b"Three Beat Bloom" in levels.data
+    client.post("/auth/logout", data={"csrf_token": _csrf(client)})
+    client.post("/auth/login", data={"csrf_token": _csrf(client), "username": "levelplayer", "password": "garden-password-123"})
+    dashboard = client.get("/dashboard")
+    assert b"1/3" in dashboard.data
+    assert b"Level 1" in dashboard.data
+
+
 def _csrf(client):
     response = client.get("/auth/login")
     return response.text.split('name="csrf_token" value="')[1].split('"')[0]

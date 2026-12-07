@@ -31,7 +31,11 @@ The repeating group is **Leaf, Flower, Herb**. The first two symbols of the grou
 - In either case, save the sequence, selected prediction, expected symbol, outcome, and time in the signed-in player's history. A retry must not create a duplicate result for the same turn.
 - Offer a new sequence after showing the result. Do not mark an answer until the player submits a choice.
 
-The game will use text labels as well as symbols so that color, emoji rendering, or vision are not required to distinguish choices. The examples above explain the planned interaction. The running game and these instructions still need implementation and peer review.
+The game uses text labels as well as symbols so that color, emoji rendering, or vision are not required to distinguish choices. The examples above document the implemented interaction. Partner review is still pending.
+
+### Tutorial and level progression
+
+The local slice now starts with a brief three-step tutorial, then opens three ordered levels: a two-symbol alternating loop, a three-symbol loop, and a repeated three-beat group with a doubled symbol. Solving a level unlocks the next one. Tutorial completion, the highest cleared level, and each prediction are saved to the signed-in account's SQLite records, so signing out and returning preserves progress. The correct answer is still checked by the server. The tutorial and difficulty curve need a real player review.
 
 ## Concept choice
 

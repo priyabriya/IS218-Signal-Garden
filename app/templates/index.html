@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Signal Garden · Find the pattern{% endblock %}
 {% block content %}
-<section class="hero"><p class="eyebrow">A tiny pattern puzzle</p><h1>Every garden has a rhythm.</h1><p>Study a repeating line of symbols, choose what comes next, and see how the pattern unfolds.</p>
-{% if current_user %}<a class="button" href="{{ url_for('game.new_turn') }}">Start a puzzle</a>{% else %}<a class="button" href="{{ url_for('auth.register') }}">Create an account to play</a>{% endif %}</section>
-<section class="how"><h2>How a turn works</h2><ol><li>Read the sequence from left to right.</li><li>Choose the next symbol from the labeled buttons.</li><li>See the answer and explanation, then find your saved result in your private history.</li></ol></section>
+<section class="hero"><p class="eyebrow">After-hours arcade · Pattern run 01</p><h1>Every garden has a rhythm.</h1><p>A tiny neon garden is growing in the city after dark. Read its repeating signals, make a prediction, and help the pattern come alive.</p>
+{% if current_user %}<a class="button" href="{{ url_for('game.tutorial') if not progress.tutorial_complete else url_for('game.levels') }}">{{ 'Start quick tutorial' if not progress.tutorial_complete else 'Continue your run' }}</a><a class="text-link" href="{{ url_for('game.dashboard') }}">Open saved progress</a>{% else %}<a class="button" href="{{ url_for('auth.register') }}">Create an account to play</a><p class="muted">Sign in to save your progress across visits.</p>{% endif %}</section>
+<section class="how"><p class="eyebrow">One minute to learn</p><h2>Read it. Spot the loop. Pick what comes next.</h2><p>The quick tutorial explains the pattern once, then three levels build from a simple two-beat loop to a longer rhythm. Your account keeps your unlocked levels and results.</p></section>
 {% endblock %}

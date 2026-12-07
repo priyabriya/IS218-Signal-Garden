@@ -5,7 +5,7 @@ GitHub Pages Link: https://priyabriya.github.io/IS218-Signal-Garden
 A working research and planning notebook for Signal Garden, a small pattern prediction game exploring whether clear examples and carefully reviewed clues help a first-time player explain a repeating sequence.
 
 **Repository:** [priyabriya/IS218-Signal-Garden](https://github.com/priyabriya/IS218-Signal-Garden)  
-**Status:** First local game slice implemented. Account access, saved predictions, private history, and account updates are available for local testing. Public app hosting and peer review remain planned.
+**Status:** Local game slice expanded with a quick tutorial, three levels, persistent unlock progress, saved predictions, private history, and account updates. Public app hosting and peer review remain planned.
 
 <!-- pages-link:start -->
 [Open Game Fieldnotes](https://priyabriya.github.io/IS218-Signal-Garden/)
@@ -36,7 +36,7 @@ python -m pip install -r requirements-dev.txt
 flask --app app run
 ```
 
-Open `http://127.0.0.1:5000`, create a synthetic account, and play. The local database is created in the ignored `instance/` folder and persists between runs. Set `SIGNAL_GARDEN_SECRET` to a private random value before hosting. GitHub Pages hosts the research docs only. The Flask game needs a separate server and persistent database before public use.
+Open `http://127.0.0.1:5000`, create a synthetic account, finish the quick tutorial, and clear levels 1–3. Tutorial completion, unlocked levels, and results are saved in the ignored `instance/` SQLite database and persist between runs. Set `SIGNAL_GARDEN_SECRET` to a private random value before hosting. GitHub Pages hosts the research docs only. The Flask game needs a separate server and persistent database before public use.
 
 Run the automated checks with `python -m pytest -q`.
 
