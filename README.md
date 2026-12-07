@@ -1,5 +1,7 @@
 # Signal Garden
 
+GitHub Pages Link: https://priyabriya.github.io/IS218-Signal-Garden 
+
 A working research and planning notebook for Signal Garden, a small pattern prediction game exploring whether clear examples and carefully reviewed clues help a first-time player explain a repeating sequence.
 
 **Repository:** [priyabriya/IS218-Signal-Garden](https://github.com/priyabriya/IS218-Signal-Garden)  
