@@ -18,6 +18,10 @@ A working research and planning notebook for Signal Garden, a small pattern pred
 - [Checks and peer review log](docs/review.md)
 - [Project issues](https://github.com/priyabriya/IS218-Signal-Garden/issues)
 
+## What I Built and Why
+
+Signal Garden is a retro neon pattern puzzle: players learn the rules in a quick tutorial, predict symbols across three levels, and can save their progress. I added accounts, private result history, and display-name/password updates so each player can return to their own records. The arcade-inspired pixel look follows your references and supports the game’s puzzle theme. I also set up a VitePress research notebook for the project’s sources and planning. It’s published on [GitHub Pages](https://priyabriya.github.io/IS218-Signal-Garden/). The Flask game itself isn’t publicly hosted yet: its accounts and saved records need a server and database, which GitHub Pages doesn’t provide.
+
 ## Publishing
 
 This repository uses VitePress and GitHub Actions for the research site. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow builds the docs and publishes them when changes are pushed to `main`.
